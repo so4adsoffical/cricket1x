@@ -3,42 +3,424 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>1xBet Official Registration</title>
+    <title>India's #1 Trusted Cricket & Sports Platform</title>
     <style>
-
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        
-        body {
-            background-color: #030d22;
-            min-height: 100vh;
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Screen scroll bilkul band */
+            background-color: #020a1c;
             color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        
-        .landing-container {
+
+        /* Main Mobile Frame - Fits 100% of any phone screen */
+        .page-wrapper {
             width: 100%;
-            max-width: 480px;
-            background: radial-gradient(circle at 50% 0%, rgba(0, 177, 255, 0.15) 0%, rgba(3, 13, 34, 0.8) 70%, #030d22 100%);
-            min-height: 100vh;
+            max-width: 440px;
+            height: 100dvh;
+            max-height: 920px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 16px 18px;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 50% 15%, rgba(0, 145, 255, 0.28) 0%, transparent 55%),
+                radial-gradient(circle at 50% 85%, rgba(0, 102, 255, 0.22) 0%, transparent 50%),
+                linear-gradient(180deg, #020b1f 0%, #062152 50%, #020c24 100%);
+            overflow: hidden;
+        }
+
+        /* Subtle Diagonal Stadium Light Lines */
+        .page-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                -28deg,
+                rgba(255, 255, 255, 0.015) 0px,
+                rgba(255, 255, 255, 0.015) 2px,
+                transparent 2px,
+                transparent 60px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        /* 1. TOP HEADING */
+        .header-section {
+            width: 100%;
+        }
+
+        .title-line-1 {
+            font-size: clamp(20px, 5.5vw, 25px);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .title-line-1 .blue-text {
+            color: #00bfff;
+            text-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
+        }
+
+        .title-line-2 {
+            font-size: clamp(19px, 5.2vw, 24px);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        .title-line-2 .gold-text {
+            color: #e8c782;
+            text-shadow: 0 0 10px rgba(232, 199, 130, 0.3);
+        }
+
+        .sub-tagline {
+            font-size: clamp(11px, 3.2vw, 13px);
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-top: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        /* 2. ANIMATED 1 CRORE+ BADGE */
+        .badge-container {
+            width: 88%;
+            max-width: 340px;
+            background: linear-gradient(135deg, rgba(6, 26, 61, 0.92), rgba(3, 15, 38, 0.95));
+            border: 2px solid #00d2ff;
+            border-radius: 50px;
+            padding: 14px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 22px rgba(0, 210, 255, 0.45),
+                inset 0 0 15px rgba(0, 210, 255, 0.2);
+            animation: badgeGlow 2.4s ease-in-out infinite;
+        }
+
+        .badge-content {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 30px 20px 24px;
+            justify-content: center;
+        }
+
+        .badge-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .live-dot {
+            width: 11px;
+            height: 11px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff66;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+
+        .badge-title {
+            font-size: clamp(24px, 6.8vw, 31px);
+            font-weight: 900;
+            color: #f3d285;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(243, 210, 133, 0.35);
+        }
+
+        .badge-sub {
+            font-size: clamp(11px, 3vw, 13px);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* 3. CENTER BANNER (CRICKET SPORTS COMMUNITY) */
+        .center-banner {
+            width: 100%;
+            background: rgba(3, 18, 48, 0.78);
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+            padding: 16px 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .banner-line-1 {
+            font-size: clamp(24px, 7vw, 32px);
+            font-weight: 900;
+            color: #f0cf82;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1.15;
+            text-shadow: 0 0 15px rgba(240, 207, 130, 0.3);
+        }
+
+        .banner-line-2 {
+            font-size: clamp(20px, 5.8vw, 27px);
+            font-weight: 900;
+            color: #00bfff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            line-height: 1.15;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.45);
+        }
+
+        /* 4. THREE CIRCULAR FEATURE ICONS */
+        .features-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-circle {
+            width: clamp(92px, 27vw, 108px);
+            height: clamp(92px, 27vw, 108px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, #1655b3, #092c69 75%);
+            border: 2px solid rgba(86, 179, 255, 0.65);
+            box-shadow: 
+                0 6px 18px rgba(0, 0, 0, 0.45),
+                0 0 14px rgba(0, 145, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+
+        .feature-icon {
+            font-size: clamp(22px, 6.2vw, 27px);
+            margin-bottom: 4px;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        .feature-label {
+            font-size: clamp(10.5px, 2.8vw, 12px);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* 5. ATTRACTIVE REGISTER NOW BUTTON */
+        .cta-wrapper {
+            width: 100%;
+            padding: 0 4px;
+        }
+
+        .cta-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: clamp(54px, 14vw, 62px);
+            background: linear-gradient(180deg, #9bff19 0%, #6ee600 100%);
+            color: #041200;
+            font-size: clamp(19px, 5.2vw, 23px);
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 14px;
             position: relative;
             overflow: hidden;
+            box-shadow: 
+                0 0 28px rgba(124, 252, 0, 0.65),
+                0 5px 0 #3f8a00,
+                0 10px 20px rgba(0, 0, 0, 0.45);
+            animation: btnPulse 1.8s ease-in-out infinite;
+            transition: transform 0.15s ease;
         }
-        
-        .landing-container::before,
-        .landing-container::after {
+
+        .cta-button::after {
             content: '';
             position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius:
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.65),
+                transparent
+            );
+            transform: skewX(-22deg);
+            animation: shimmer 2.6s infinite;
+        }
+
+        .cta-button:active {
+            transform: translateY(3px);
+            box-shadow: 
+                0 0 18px rgba(124, 252, 0, 0.6),
+                0 2px 0 #3f8a00;
+        }
+
+        /* 6. FOOTER TEXT */
+        .footer-section {
+            width: 100%;
+        }
+
+        .footer-line-1 {
+            font-size: clamp(12px, 3.4vw, 14px);
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .footer-line-2 {
+            font-size: clamp(11px, 3vw, 13px);
+            font-weight: 800;
+            color: #f3d285;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes badgeGlow {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(0, 210, 255, 0.4), inset 0 0 12px rgba(0, 210, 255, 0.2);
+                border-color: #00d2ff;
+            }
+            50% {
+                box-shadow: 0 0 32px rgba(0, 210, 255, 0.85), inset 0 0 20px rgba(0, 210, 255, 0.35);
+                border-color: #7eeeff;
+            }
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.7);
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.9;
+                box-shadow: 0 0 0 8px rgba(0, 255, 102, 0);
+            }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 24px rgba(124, 252, 0, 0.6), 0 5px 0 #3f8a00;
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 38px rgba(124, 252, 0, 0.95), 0 5px 0 #3f8a00;
+            }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            45%, 100% { left: 160%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="content-layer">
+
+            <!-- Top Header -->
+            <div class="header-section">
+                <div class="title-line-1">INDIA'S <span class="blue-text">#1 TRUSTED</span></div>
+                <div class="title-line-2"><span class="gold-text">CRICKET & SPORTS</span> PLATFORM</div>
+                <div class="sub-tagline">Live Scores • Instant Updates • 24/7 Support</div>
+            </div>
+
+            <!-- 1 Crore+ Animated Badge -->
+            <div class="badge-container">
+                <div class="badge-content">
+                    <div class="badge-top-row">
+                        <span class="live-dot"></span>
+                        <span class="badge-title">1 CRORE+</span>
+                    </div>
+                    <div class="badge-sub">COMMUNITY MEMBERS</div>
+                </div>
+            </div>
+
+            <!-- Center Banner -->
+            <div class="center-banner">
+                <div class="banner-line-1">CRICKET</div>
+                <div class="banner-line-2">SPORTS COMMUNITY</div>
+            </div>
+
+            <!-- 3 Circular Feature Badges -->
+            <div class="features-row">
+                <div class="feature-circle">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-label">Live<br>Scores</div>
+                </div>
+                <div class="feature-circle">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-label">Match<br>Updates</div>
+                </div>
+                <div class="feature-circle">
+                    <div class="feature-icon">🏏</div>
+                    <div class="feature-label">24/7 Cricket<br>News</div>
+                </div>
+            </div>
+
+            <!-- Register Now Button -->
+            <div class="cta-wrapper">
+                <a href="https://refpa83698.com/L?tag=d_6536646m_200240c_1&site=6536646&ad=200240" class="cta-button">
+                    REGISTER NOW
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-section">
+                <div class="footer-line-1">JOIN OUR CRICKET COMMUNITY TODAY</div>
+                <div class="footer-line-2">⭐ SPORTS UPDATES • LIVE CRICKET • NEWS</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
